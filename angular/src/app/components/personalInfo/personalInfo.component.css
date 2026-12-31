@@ -1,0 +1,9 @@
+.person .position {
+  color: #526563;
+}
+
+.person p {
+  max-width: 75ch;
+  margin-inline: auto;
+  color: #4d5555;
+}

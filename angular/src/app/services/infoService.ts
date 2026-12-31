@@ -18,7 +18,7 @@ export class InfoService {
       iconClass: 'icon-facebook'
     },
     {
-      link: 'https://www.linkedin.com/in/komdosh',
+      link: 'https://www.linkedin.com/in/andreytabakov/',
       iconClass: 'icon-linkedin'
     },
     {

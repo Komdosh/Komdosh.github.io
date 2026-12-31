@@ -1,0 +1,3 @@
+.col-md-6:nth-child(odd) {
+  clear: left;
+}

@@ -11,44 +11,28 @@ import {Translation} from '../../model/Translation';
 })
 export class PersonalInfoComponent extends LanguageWrapper {
 
-  sectionName: Translation = {en: 'Personal Info', ru: 'Обо мне'};
-
+  sectionName: Translation = {en: 'About me', ru: 'Обо мне'};
   name: Translation = {en: 'Andrey Tabakov', ru: 'Андрей Табаков'};
+  position: Translation = {en: 'Head of Engineering at Lookstream', ru: 'Руководитель разработки в Lookstream'};
 
-  position = 'Lead Software Engineer';
-
-  aboutFirstPart: Translation = {
-    en:
-      'I have more than 5 years experience in commercial development. Passed all stages: Intern, Junior, Middle, Senior. Now I\'m a TechLead. ' +
-      'I apply my skills and knowledge of programming in various fields. ' +
-      'Faced with banking, medical, government, social, gaming projects. ' +
-      'I am actively continuing my studies, mastering new languages, approaches and technologies. I use TDD, DDD, I design microservice architectures.',
-    ru: 'Занимаюсь коммерческой разработкой более 5 лет. Прошёл путь программиста: Intern, Junior, Middle, Senior, в данный момент TechLead. ' +
-      'Применяю свои навыки и знания программирования в различных сферах. Сталкивался с банковскими, медицинскими, государственными, социальными, игровыми проектами. ' +
-      'Активно продолжаю обучение, осваиваю новые языки, подходы и технологии. Использую TDD, DDD, Проектирую микросервисные архитектуры.'
-  };
-  aboutSecondPart: Translation = {
-    en: '<b>Education:</b> Master of Computer Science. Saint Petersburg State Electrotechnical University "LETI".<br/>' +
-      '<b>Scientific Researches:</b> Multiagent system, Multithreading and Multiprocessor programming. The results were presented at conferences: NSCF (Moscow, 2019), SPTDC (St. Petersburg, 2019), JWGEA (Kusatsu, Japan, 2018)<br/>' +
-      '<b>Interests:</b> Backend, Frontend, Mobile, AI, NLP. Take a look on my <a href="https://github.com/Komdosh">Github</a>. ' +
-      'I take part in open-source projects.<br/>' +
-      '<br/>' +
-      'In my spare time, I develop Android apps:<br/>' +
-      '<a href="https://play.google.com/store/apps/details?id=com.komdosh.slasol">SlaSol - The Logic Game</a><br/>' +
-      '<a href="https://play.google.com/store/apps/details?id=com.komdosh.tapping">Monkey Tapping - Multiplayer Clicker Game</a><br/>' +
-      '<br/>' +
-      'By nature, I am an early bird, I can start working at 5-6 am and till late in the evening, depending on workload and terms.',
-    ru: '<b>Образование:</b> Магистр. Информатика и Вычислительная техника. Санкт-Петербургский Государственный Электротехнический Университет "ЛЭТИ".<br/>' +
-      '<b>Научная деятеьность:</b> Исследования в области многоагентных систем, многопоточное и мультипроцессорное программирование. Результаты были представленны на конференциях: НСКФ(Москва, 2019), SPTDC(Санкт-Петербург, 2019), JWGEA(Кусацу, Япония, 2018)<br/>' +
-      '<b>Интересы:</b> Backend, Frontend, Mobile, AI, NLP. Взгляните на мой <a href="https://github.com/Komdosh">Github</a>. ' +
-      'Принимаю участие в жизни Open-source проектов.<br/>' +
-      '<br/>' +
-      'В свободное время разрабатываю Android приложения:<br/>' +
-      '<a href="https://play.google.com/store/apps/details?id=com.komdosh.slasol">SlaSol - логическая игра</a><br/>' +
-      '<a href="https://play.google.com/store/apps/details?id=com.komdosh.tapping">Monkey Tapping - игра на скорость</a><br/>' +
-      '<br/>' +
-      'По природе жаворонок, могу начать работать в 5-6 утра и до позднего вечера, в зависимости от загруженности и сроков.'
-  };
+  about: Translation[] = [
+    {
+      en: "I started out as a Java intern at Siemens in 2016. Now I lead engineering at Lookstream. I still write code, mostly in Kotlin.",
+      ru: 'В 2016 году я пришёл в Siemens на стажировку по Java. Сейчас руковожу разработкой в Lookstream. Сам тоже пишу код, в основном на Kotlin.'
+    },
+    {
+      en: "Say we change the format of an event in one service. Which other services read it? What breaks if we deploy them in the wrong order? I built tools to trace those dependencies so I could stop looking through dozens of repositories by hand.",
+      ru: 'Допустим, мы поменяли формат события в одном сервисе. Кто его читает? Что сломается, если выкатить сервисы не в том порядке? Чтобы каждый раз не искать ответы вручную в десятках репозиториев, я написал инструменты, которые находят эти зависимости.'
+    },
+    {
+      en: "Before Lookstream I was CTO at Tabula.io. We built a visual editor for data pipelines. You could put a pipeline together without writing SQL, then run it locally or in the cloud.",
+      ru: 'До Lookstream я был CTO в Tabula.io. Мы делали визуальный редактор для обработки данных. Можно было собрать пайплайн без единой строчки SQL и запустить его локально или в облаке.'
+    },
+    {
+      en: "I have a master's degree in computer science from LETI in St. Petersburg. I studied how to speed up priority queues when several threads access the same queue at once.",
+      ru: 'Окончил магистратуру СПбГЭТУ «ЛЭТИ» по направлению «Информатика и вычислительная техника». Исследовал, как ускорить работу очереди с приоритетами, когда к ней одновременно обращаются несколько потоков.'
+    }
+  ];
 
   constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);

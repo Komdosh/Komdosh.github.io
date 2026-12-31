@@ -4,12 +4,8 @@ import {LanguageBroadcaster} from '../../services/languageHolder';
 import {Translation} from '../../model/Translation';
 
 interface Skill {
-  name: string;
-  about: Array<{
-    text: Translation,
-    link?: string,
-    buttonTitle?: string,
-  }>;
+  name: Translation;
+  tools: string;
 }
 
 @Component({
@@ -22,129 +18,30 @@ export class SkillsComponent extends LanguageWrapper {
 
   sectionName: Translation = {en: 'Skills', ru: 'Навыки'};
 
-  skills: Array<Skill> = [
+  skills: Skill[] = [
     {
-      name: 'Android',
-      about: [
-        {
-          text: {
-            en: 'Android SDK, Android Architecture Components, AndroidX, JetPack, Retrofit, Glide, ARCore, Navigation...',
-            ru: 'Android SDK, Android Architecture Components, AndroidX, JetPack, Retrofit, Glide, ARCore, Navigation...'
-          },
-          link: 'https://play.google.com/store/apps/dev?id=8354123397424744150',
-          buttonTitle: 'Google play',
-        }
-      ]
+      name: {en: 'Backend', ru: 'Бэкенд'},
+      tools: 'Spring Boot, WebFlux, Kotlin Coroutines, Ktor, jOOQ'
     },
     {
-      name: 'SQL',
-      about: [
-        {
-          text: {
-            en: 'PostgreSQL, MySQL, SQLite. Joins, Indexes, Transactions, ACID',
-            ru: 'PostgreSQL, MySQL, SQLite. Joins, Индексы, Транзакции, ACID'
-          },
-        },
-      ]
+      name: {en: 'Databases', ru: 'Базы данных'},
+      tools: 'PostgreSQL, PostGIS, Redis, Valkey, Liquibase'
     },
     {
-      name: 'Spring',
-      about: [
-        {
-          text: {
-            en: 'Spring Boot, Cloud, Data, Security, Integration',
-            ru: 'Spring Boot, Cloud, Data, Security, Integration'
-          },
-        },
-      ]
+      name: {en: 'APIs and messaging', ru: 'API и обмен сообщениями'},
+      tools: 'REST, GraphQL, WebSockets, Kafka, Redpanda, Avro'
     },
     {
-      name: 'Frontend',
-      about: [
-        {
-          text: {
-            en: 'Angular, React, Redux, RxJS',
-            ru: 'Angular, React, Redux, RxJS'
-          },
-        },
-      ]
+      name: {en: 'Infrastructure', ru: 'Инфраструктура'},
+      tools: 'Docker, Kubernetes, Terraform, AWS, Argo CD, GitLab CI'
     },
     {
-      name: 'API',
-      about: [
-        {
-          text: {
-            en: 'REST, GraphQL, Websocket',
-            ru: 'REST, GraphQL, Websocket'
-          },
-        },
-      ]
+      name: {en: 'Testing and monitoring', ru: 'Тестирование и мониторинг'},
+      tools: 'Testcontainers, Gatling, Prometheus, Grafana, OpenTelemetry'
     },
     {
-      name: 'Git',
-      about: [
-        {
-          text: {
-            en: 'Merge, Rebase, Amend, Pull Request...',
-            ru: 'Merge, Rebase, Amend, Pull Request...'
-          },
-        },
-      ]
-    },
-    {
-      name: 'IDE',
-      about: [
-        {
-          text: {
-            en: 'Intellij IDEA, Android Studio, Visual Studio, Dev-Cpp, Clion, Rider, Golang, Pycharm...',
-            ru: 'Intellij IDEA, Android Studio, Visual Studio, Dev-Cpp, Clion, Rider, Golang, Pycharm...'
-          },
-        },
-      ]
-    },
-    {
-      name: 'OS',
-      about: [
-        {
-          text: {
-            en: 'Mac OS X, Windows, Linux',
-            ru: 'Mac OS X, Windows, Linux'
-          },
-        },
-      ]
-    },
-    {
-      name: 'CI/CD',
-      about: [
-        {
-          text: {
-            en: 'Teamcity, Jenkins, Bitbucket Pipeline, Github Actions',
-            ru: 'Teamcity, Jenkins, Bitbucket Pipeline, Github Actions'
-          },
-        },
-      ]
-    },
-    {
-      name: 'Agile',
-      about: [
-        {
-          text: {
-            en: 'Scrum, Kanban, XP, Retro, Planning, ScrumPoker',
-            ru: 'Scrum, Kanban, XP, Retro, Planning, ScrumPoker'
-          },
-        },
-      ]
-    },
-    {
-      name: 'Other',
-      about: [
-        {
-          text: {
-            en: 'SonarQube, Jetty, Tomcat, Docker, Heroku, AWS, Intersystems IRIS, Maven, Gradle, Apache POI',
-            ru: 'SonarQube, Jetty, Tomcat, Docker, Heroku, AWS, Intersystems IRIS, Maven, Gradle, Apache POI'
-          },
-        },
-      ]
+      name: {en: 'Web and mobile apps', ru: 'Веб и мобильные приложения'},
+      tools: 'Angular, React, RxJS, Android SDK, Jetpack, Retrofit'
     }
   ];
 

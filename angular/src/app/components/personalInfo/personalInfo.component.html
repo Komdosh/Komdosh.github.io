@@ -7,10 +7,10 @@
       <div class="col-md-12">
         <div class="col-md-12 text-center to-animate">
           <div class="person">
-            <img src="assets/images/face.jpg" class="img-responsive img-rounded" alt="Person">
+            <img src="assets/images/face.jpg" class="img-responsive img-rounded" [alt]="name[language]">
             <h3 class="name">{{name[language]}}</h3>
-            <div class="position">{{position}}</div>
-            <p><span>{{aboutFirstPart[language]}}</span><br/><br/><span [innerHtml]="aboutSecondPart[language]"></span></p>
+            <div class="position">{{position[language]}}</div>
+            <p *ngFor="let paragraph of about">{{paragraph[language]}}</p>
             <app-social style="text-align: center"></app-social>
           </div>
         </div>

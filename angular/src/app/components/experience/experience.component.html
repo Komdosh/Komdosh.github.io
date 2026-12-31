@@ -6,18 +6,14 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-md-6" *ngFor="let company of companies.slice().reverse(); trackBy: trackByFn">
+      <div class="col-md-6" *ngFor="let company of companies; trackBy: trackByFn">
         <div class="fh5co-press-item to-animate">
           <div class="fh5co-press-text">
             <h3 class="h2 fh5co-press-title">{{company.name}}<span class="fh5co-border"></span></h3>
-            <ul>
-              <li style="white-space: nowrap">{{company.position.name[language]}}</li>
-              <li style="white-space: nowrap">{{company.position.since[language]}}</li>
-              <li style="white-space: nowrap">{{company.position.until[language]}}</li>
-            </ul>
-            <p [innerHTML]="replaceNewLineWithHtmlBr(company.description[language])"></p><br/>
-            <p><a [href]="company.website.link[language]" class="btn btn-primary btn-sm" style="color:white">
-              {{company.website.buttonTitle[language]}}</a></p>
+            <p>{{company.role[language]}}<br/>{{company.period[language]}}</p>
+            <p>{{company.description[language]}}</p>
+            <a *ngIf="company.website" [href]="company.website" class="btn btn-primary btn-sm" style="color:white">
+              {{language === 'en' ? 'Website' : 'Сайт'}}</a>
           </div>
         </div>
       </div>

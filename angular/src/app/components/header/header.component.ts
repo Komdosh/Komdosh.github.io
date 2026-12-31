@@ -13,7 +13,7 @@ import {Translation} from '../../model/Translation';
 export class HeaderComponent extends LanguageWrapper {
   menu: Array<{name: {ru: string, en: string}, navSection: string}> = [
     {
-      name: {en: 'Person', ru: 'Обо мне'},
+      name: {en: 'About me', ru: 'Обо мне'},
       navSection: 'about',
     },
     {

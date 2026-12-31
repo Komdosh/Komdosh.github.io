@@ -5,13 +5,12 @@ import {Translation} from '../../model/Translation';
 
 
 interface ProjectItem {
-  style: any;
+  style: Record<string, string>;
   name: Translation;
   description: Translation;
-  role: Translation;
   link: string;
-  buttonTitle: string;
-  imgUrl: string;
+  command?: string;
+  imgUrl?: string;
 }
 
 @Component({
@@ -22,36 +21,46 @@ interface ProjectItem {
 })
 export class ProjectSliderComponent extends LanguageWrapper {
 
-  projects: Array<ProjectItem> = [
+  projects: ProjectItem[] = [
     {
       style: {'background-image': 'url("assets/images/slide_5.jpg")'},
-      name: {en: 'Github repositories!', ru: 'Github репозитории!'},
-      role: {en: '', ru: ''},
+      name: {en: 'Komnet', ru: 'Komnet'},
       description: {
-        en: 'Checkout interesting code',
-        ru: 'Проекты'
+        en: 'I built Komnet so Codex and Claude Code could leave each other messages in a private Git repository, even on different machines.',
+        ru: 'Я написал Komnet, чтобы Codex и Claude Code могли оставлять друг другу сообщения в приватном Git-репозитории, даже если работают на разных компьютерах.'
       },
-      link: 'https://github.com/Komdosh?tab=repositories',
-      buttonTitle: 'Github',
-      imgUrl: 'assets/images/github.png'
+      link: 'https://github.com/Komdosh/komnet',
+      command: 'komnet inbox'
     },
     {
-      style: {background: '#78909C'},
-      name: {en: 'Publications', ru: 'Публикации'},
-      description: {en: 'Scientific researches', ru: 'Научные исследования'},
-      role: {en: '', ru: ''},
-      link: 'https://github.com/Komdosh/Publications',
-      buttonTitle: 'Github',
-      imgUrl: 'assets/images/publication.png'
+      style: {background: '#28475c'},
+      name: {en: 'Agent Tools', ru: 'Agent Tools'},
+      description: {
+        en: 'One test failed. Why send the whole log to an agent? My Rust tools give it the failed test, the file and the line number.',
+        ru: 'Упал один тест. Зачем отправлять агенту весь лог? Мои утилиты на Rust показывают, какой тест упал, в каком файле и на какой строке.'
+      },
+      link: 'https://github.com/Komdosh/agent-tools',
+      command: 'agent-test-results --input reports --brief'
     },
     {
       style: {background: '#352f44'},
-      name: {en: 'SlaSol \u2014 Android game app', ru: 'SlaSol \u2014 Android приложение'},
-      description: {en: 'Try to think in colors', ru: 'Попробуйте мыслить цветами'},
-      role: {en: '', ru: ''},
-      link: 'https://play.google.com/store/apps/details?id=com.komdosh.slasol',
-      buttonTitle: 'Google Play',
-      imgUrl: 'assets/images/SlaSol.jpg'
+      name: {en: 'music-chore', ru: 'music-chore'},
+      description: {
+        en: 'I wrote musicctl to find duplicate tracks in my music library and clean up their tags.',
+        ru: 'Написал musicctl, чтобы найти дубликаты треков в своей фонотеке и привести в порядок теги.'
+      },
+      link: 'https://github.com/Komdosh/music-chore',
+      command: 'musicctl duplicates ~/Music'
+    },
+    {
+      style: {background: '#506675'},
+      name: {en: 'Publications', ru: 'Публикации'},
+      description: {
+        en: 'My papers on concurrent priority queues and thread synchronization in MPI programs.',
+        ru: 'Мои статьи о многопоточных очередях с приоритетами и синхронизации потоков в MPI-программах.'
+      },
+      link: 'https://github.com/Komdosh/Publications',
+      imgUrl: 'assets/images/publication.png'
     }
   ];
 
