@@ -1,3 +1,33 @@
-#fh5co-header.navbar-fixed-top{
-  z-index: 100;
+:host {display: block; position: sticky; top: 0; z-index: 5}
+header {background: var(--paper); border-bottom: 1px solid var(--rule)}
+.wrap, nav, .brand, .languages {display: flex; align-items: center}
+.wrap {min-height: 80px; gap: clamp(20px, 3vw, 48px)}
+.brand {margin-right: auto; font-weight: 720; font-size: 1.4rem; letter-spacing: -.058em; gap: 8px}
+nav {gap: clamp(20px, 2.6vw, 40px); font-size: .95rem; font-weight: 520}
+nav a {padding-block: 12px}
+.languages {gap: 3px; font-size: .8125rem; color: #666c77; font-weight: 520}
+.languages span {color: #adb1ba}
+.languages button {padding: 11px 4px}
+.languages [aria-pressed=true] {color: var(--ink); font-weight: 760}
+.toggle {display: none}
+@media(max-width: 820px) {
+  .wrap {min-height: 68px; gap: 16px}
+  .brand {font-size: 1.16rem; gap: 6px}
+  .brand img {width: 26px; height: 26px}
+  nav {display: none; background: var(--paper); position: absolute; top: 100%; left: 0; right: 0; padding: 0 var(--gutter) 16px; border-bottom: 1px solid var(--rule)}
+  nav.open {display: grid; gap: 0}
+  .toggle {display: grid; gap: 6px; align-content: center; justify-content: end; order: 4; width: 36px; height: 44px}
+  .toggle span {width: 24px; height: 2px; background: currentColor}
+  .toggle[aria-expanded=true] span:first-child {transform: translateY(4px) rotate(45deg)}
+  .toggle[aria-expanded=true] span:last-child {transform: translateY(-4px) rotate(-45deg)}
+}
+@media(max-width: 530px) {
+  .wrap {gap: 6px}
+  .button {padding: 9px; font-size: .8rem; margin-left: 6px}
+  .arrow {display: none}
+  .languages {gap: 0}
+}
+@media(max-width: 375px) {
+  .brand {font-size: 0}
+  .brand img {width: 30px; height: 30px}
 }

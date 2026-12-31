@@ -1,20 +1,30 @@
-<div id="fh5co-about-us" data-section="about">
-  <div class="container">
-    <div class="row" id="team">
-      <div class="col-md-12 section-heading text-center to-animate">
-        <h2>{{sectionName[language]}}</h2>
-      </div>
-      <div class="col-md-12">
-        <div class="col-md-12 text-center to-animate">
-          <div class="person">
-            <img src="assets/images/face.jpg" class="img-responsive img-rounded" [alt]="name[language]">
-            <h3 class="name">{{name[language]}}</h3>
-            <div class="position">{{position[language]}}</div>
-            <p *ngFor="let paragraph of about">{{paragraph[language]}}</p>
-            <app-social style="text-align: center"></app-social>
-          </div>
-        </div>
-      </div>
+<section class="wrap hero" aria-labelledby="name">
+  <div class="intro">
+    <h1 id="name">{{name[language]}}<span aria-hidden="true">.</span></h1>
+    <p class="position">{{position[language]}}</p>
+    <p class="bio">{{about[language]}}</p>
+    <div class="profiles">
+      <a class="link" href="https://github.com/Komdosh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.25.72-3.93-1.4-3.93-1.4-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.09 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.4.98.11-.76.41-1.28.74-1.58-2.59-.3-5.31-1.29-5.31-5.73 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.15 11.15 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.45-2.73 5.43-5.33 5.72.42.36.79 1.07.79 2.17v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+      <a class="link" href="https://www.linkedin.com/in/andreytabakov/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.4 8.4h3v10.2h-3Zm1.5-5.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6Zm4.1 5.3h3v1.4a3.5 3.5 0 0 1 3.1-1.7c3.2 0 3.8 2.1 3.8 4.8v5.7h-3.2v-5.1c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v5.2h-3Z"/></svg>
+        LinkedIn
+      </a>
+      <a class="link" href="https://t.me/Komdosh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 .5a11.5 11.5 0 1 0 0 23 11.5 11.5 0 1 0 0-23Zm5.7 6.7c.8-.3 1.2.1 1 .97l-2.1 10.1c-.1.7-.65.83-1.3.43l-4.4-3.27c-.55-.4-.6-.72.02-1.28l4.45-4.05c.33-.34.13-.52-.28-.26L9 13.7a1.65 1.65 0 0 1-1.54.18l-2.7-.87c-.88-.26-.79-.8.23-1.2Z"/></svg>
+        Telegram
+      </a>
     </div>
   </div>
-</div>
+  <div class="portrait" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="disc"></div>
+    <div class="crop"><img src="assets/images/face.jpg" width="1169" height="1169" fetchpriority="high" alt=""></div>
+    <svg viewBox="0 0 420 340" fill="currentColor">
+      <path d="M60 98h14v14H60zM46 112h14v14H46zM74 126h14v14H74zM32 162h9v9h-9zM87 58h9v9h-9zM345 222h16v16h-16zM361 206h16v16h-16zM377 238h16v16h-16zM331 252h14v14h-14zM312 271h10v10h-10zM385 181h9v9h-9z"/>
+      <path stroke="currentColor" stroke-width="2" d="M334 66h18m-9-9v18M49 257h14m-7-7v14M395 123h10m-5-5v10"/>
+    </svg>
+  </div>
+</section>

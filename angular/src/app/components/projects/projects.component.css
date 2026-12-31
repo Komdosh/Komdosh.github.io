@@ -1,0 +1,19 @@
+.section {padding-top: clamp(28px,2.6vw,40px)}
+.heading, h3 {display: flex; align-items: center; justify-content: space-between; gap: 8px}
+.heading {margin-bottom: clamp(18px,1.75vw,26px)}
+.heading .link {color: var(--blue); white-space: nowrap; padding: 10px 0}
+.heading .link:hover {text-decoration: underline; text-underline-offset: 4px}
+.projects {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px,2vw,28px)}
+.art {overflow: hidden; border-radius: 14px}
+img {width: 100%; height: auto; display: block; transition: transform .3s ease}
+.projects a:is(:hover,:focus-visible) img {transform: scale(1.045)}
+h3 {margin: 22px 0 10px; letter-spacing: -.04em}
+h3 .arrow {font-size: 1.15rem}
+p {color: var(--muted); font-size: 1rem; line-height: 1.6}
+@media(max-width:720px) {
+  .projects {grid-template-columns: 1fr; gap: 36px}
+  .heading {margin-bottom: 16px}
+  h3 {margin: 16px 0 7px}
+  h2 {font-size: clamp(1.22rem,6vw,1.8rem)}
+  .heading .link {font-size: .825rem; gap: 4px}
+}

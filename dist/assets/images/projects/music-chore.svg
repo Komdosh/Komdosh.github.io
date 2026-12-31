@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 188" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0h22" stroke="#328e79" stroke-width=".8" opacity=".29"/></pattern>
+    <linearGradient id="bar" x1=".1" y1=".2" x2=".9" y2=".8"><stop stop-color="#20d5ab"/><stop offset=".68" stop-color="#00ae91"/><stop offset="1" stop-color="#05866e"/></linearGradient>
+    <path id="wave" d="M-4 0V-9M10 0v9M24-4v8M38-8V8M52-18v36M66-6V6M80-13v26M94-28v56M108-45v90M122-22v44M136-30v60M150-55v110M164-74V74M178-26v52M192-14v28M206-36v72M220-53V53M234-65V65M248-43v86M262-17v34M276-32v64M290-23v46M304-10v20M318-20v40M332-5V5M346-10v20M360-3v6M374-7V7M388-2v4M402-6V6"/>
+  </defs>
+  <path fill="#d5f5ec" d="M0 0h400v188H0z"/><path fill="url(#grid)" d="M0 0h400v188H0z"/>
+  <path d="M0 94h400M164 0v188m70-188v188" stroke="#008975" opacity=".48" stroke-dasharray="3 4"/>
+  <g stroke-linecap="round" stroke-width="8">
+    <use href="#wave" stroke="#19b896" opacity=".22" transform="translate(7 97)"/>
+    <use href="#wave" stroke="#006658" transform="translate(2 96)"/>
+    <use href="#wave" stroke="url(#bar)" transform="translate(0 93)"/>
+  </g>
+</svg>

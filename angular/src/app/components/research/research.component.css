@@ -1,21 +1,24 @@
-.container {
-  padding-block: 3em;
-  color: #4d5555;
+.section {display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%}
+h2 {margin-bottom: 24px}
+p {color: var(--muted); line-height: 1.65; margin-top: 12px}
+.papers {display: flex; gap: 4px 24px; flex-wrap: wrap; margin-top: 16px}
+.link {color: var(--blue); padding-block: 8px}
+.link:hover {text-decoration: underline; text-underline-offset: 4px}
+figure {
+  background: #e8efff;
+  margin: 0;
+  padding: clamp(22px,3vw,42px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-radius: 16px;
+  font-size: .92rem;
+  font-weight: 530;
 }
-
-p {
-  max-width: 75ch;
-  margin-inline: auto;
-  clear: both;
-}
-
-.papers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em 2em;
-}
-
-.papers a {
-  color: #096b62;
-  text-decoration: underline;
+strong {display: block; color: var(--blue); font-size: clamp(2rem,4.2vw,4rem); letter-spacing: -.07em; font-weight: 640; line-height: 1.3}
+figcaption {grid-column: 1/-1; border-top: 1px solid #c9d5ec; padding-top: 18px; color: #404f6b; font-weight: 440; font-size: .85rem}
+@media (max-width: 850px) {
+  .section {grid-template-columns: 1fr; gap: 24px}
+  strong {font-size: clamp(1.75rem,8vw,3rem)}
+  figure {font-size: .84rem; gap: 18px}
 }

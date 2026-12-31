@@ -1,9 +1,79 @@
-.person .position {
-  color: #526563;
+.hero {
+  display: grid;
+  grid-template-columns: 1.68fr 1fr;
+  align-items: center;
+  gap: 2%;
+  padding-block: clamp(34px,3.1vw,48px);
 }
-
-.person p {
-  max-width: 75ch;
-  margin-inline: auto;
-  color: #4d5555;
+h1 {
+  font-size: clamp(3.25rem,6.25vw,5.45rem);
+  font-weight: 680;
+  line-height: 1.06;
+  letter-spacing: -.058em;
+}
+h1 span {color: var(--blue)}
+.position {
+  font-size: clamp(1.15rem,2vw,1.63rem);
+  font-weight: 520;
+  letter-spacing: -.04em;
+  margin-block: 12px 16px;
+  line-height: 1.35;
+}
+.bio {
+  font-size: clamp(1rem,1.32vw,1.18rem);
+  line-height: 1.63;
+  max-width: 52ch;
+  text-wrap: balance;
+  color: var(--muted);
+}
+.profiles {display: flex; gap: 26px; margin-top: 20px; flex-wrap: wrap}
+.profiles a {padding-block: 6px; font-weight: 580}
+.profiles svg {width: 20px; height: 20px; fill: currentColor}
+.portrait {position: relative; aspect-ratio: 420/340; width: 100%; max-width: 390px; justify-self: center; color: var(--blue); isolation: isolate}
+.portrait > * {position: absolute}
+.grid, .portrait svg {inset: 0}
+.grid {
+  background: radial-gradient(#b7bccb 1.1px,transparent 1.25px) center / 14px 14px;
+  mask-image: radial-gradient(ellipse,black 44%,transparent 75%);
+}
+.disc {
+  inset: 10% auto auto 15%;
+  width: 70%;
+  aspect-ratio: 1;
+  background: var(--blue);
+  border-radius: 50%;
+}
+.crop {
+  inset: auto auto 3.55% 15%;
+  width: 70%;
+  height: 96.45%;
+  border-radius: 0 0 50% 50% / 0 0 44.9% 44.9%;
+  overflow: hidden;
+}
+.crop img {
+  position: absolute;
+  width: 126%;
+  height: auto;
+  left: -13%;
+  filter: grayscale(1) contrast(1.06) brightness(1.17);
+  clip-path: polygon(0.00% 65.01%, 3.25% 63.22%, 9.32% 60.56%, 12.32% 59.54%, 12.40% 58.08%, 13.26% 57.06%, 14.63% 56.20%, 15.06% 53.46%, 16.51% 51.15%, 17.45% 49.36%, 18.65% 48.50%, 21.47% 47.90%, 21.73% 46.71%, 22.75% 45.94%, 24.38% 46.36%, 26.78% 46.28%, 31.82% 45.59%, 34.64% 46.19%, 36.10% 38.15%, 34.82% 37.21%, 34.56% 33.62%, 34.39% 29.08%, 34.90% 26.69%, 35.84% 25.06%, 37.21% 24.55%, 38.07% 24.64%, 38.92% 20.53%, 39.86% 16.42%, 41.15% 13.09%, 41.32% 11.46%, 42.17% 9.75%, 43.97% 7.78%, 46.36% 6.24%, 47.90% 5.30%, 53.04% 3.85%, 56.54% 3.25%, 61.42% 3.51%, 64.24% 4.45%, 67.58% 6.33%, 70.06% 8.55%, 73.05% 10.44%, 75.71% 14.03%, 76.90% 16.68%, 77.16% 19.25%, 76.48% 21.04%, 75.28% 22.93%, 73.74% 27.89%, 73.14% 32.76%, 72.28% 36.01%, 70.40% 39.69%, 69.72% 42.43%, 67.58% 45.68%, 64.50% 50.73%, 62.10% 54.66%, 59.97% 57.14%, 61.33% 58.77%, 62.87% 64.24%, 63.47% 66.89%, 66.98% 69.03%, 71.17% 69.89%, 74.42% 72.71%, 75.96% 77.33%, 79.64% 81.61%, 83.23% 91.36%, 88.11% 100.00%, 0.00% 100.00%);
+}
+@media (max-width: 970px) {
+  .hero {grid-template-columns: 1.7fr 1fr; gap: 0}
+  h1 {font-size: 6.4vw}
+  .profiles {gap: 20px}
+}
+@media (max-width: 720px) {
+  .hero {display: flex; flex-direction: column-reverse; padding-block: 22px 32px; text-align: center; gap: 18px}
+  .portrait {width: min(57%,215px)}
+  h1 {font-size: clamp(2rem,10.5vw,3.25rem)}
+  .position {font-size: clamp(1rem,4.6vw,1.3rem); margin-block: 9px 12px; text-wrap: balance}
+  .bio {font-size: 1rem; line-height: 1.55; text-wrap: pretty}
+  .profiles {justify-content: center; gap: clamp(10px,4.5vw,24px); margin-top: 16px}
+  .profiles a {font-size: .85rem; gap: 5px; min-height: 40px}
+  .profiles svg {width: 17px; height: 17px}
+}
+@media (max-width: 355px) {
+  .profiles {gap: 10px}
+  .profiles a {font-size: .78rem}
 }

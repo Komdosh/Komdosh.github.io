@@ -1,24 +1,23 @@
-@media (min-width: 992px) {
-  .highlights {
-    display: flex;
-  }
-
-  .fh5co-press-item {
-    height: calc(100% - 30px);
-  }
+h2 {margin-bottom: 36px}
+article {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  padding: 30px 0;
+  border-block-start: 1px solid var(--rule);
+  gap: 24px;
 }
-
-details {
-  padding-bottom: 2em;
-}
-
-summary {
-  cursor: pointer;
-  color: #096b62;
-  display: list-item;
-}
-
-details p {
-  max-width: 75ch;
-  margin-top: 1em;
+h3 {font-size: clamp(1.3rem,2.2vw,1.8rem)}
+p {max-width: 67ch; color: var(--muted); line-height: 1.65}
+.dates {font-size: .9rem; margin-top: 8px}
+.role {color: var(--ink); font-weight: 600; font-size: 1.125rem; margin-bottom: 8px; letter-spacing: -.03em}
+details {border-top: 1px solid var(--rule); padding-top: 18px}
+summary {display: flex; gap: 10px; align-items: center; font-weight: 550; color: var(--blue); cursor: pointer; width: fit-content; padding: 10px 0}
+summary::-webkit-details-marker {display: none}
+summary:before {content: '+'; font-size: 1.4rem; font-weight: 400; line-height: 1}
+details[open] summary:before {content: '−'}
+@media (max-width: 720px) {
+  h2 {margin-bottom: 22px}
+  article {grid-template-columns: auto; gap: 12px; padding-block: 24px}
+  .dates {margin-top: 4px}
+  .role {font-size: 1rem; margin-bottom: 4px}
 }

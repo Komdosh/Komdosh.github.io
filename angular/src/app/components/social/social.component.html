@@ -1,5 +1,1 @@
-<ul class="social social-circle">
-  <li *ngFor="let ltc of linksToConnect">
-    <a [href]="ltc.link"><i [class]="ltc.iconClass"></i></a>
-  </li>
-</ul>
+<a class="link" *ngFor="let social of linksToConnect" [href]="social.link">{{social.name}}<span class="arrow"></span></a>

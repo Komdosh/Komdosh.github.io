@@ -1,0 +1,6 @@
+:host {display: grid; grid-template-columns: auto auto; column-gap: clamp(16px,5vw,76px)}
+a {justify-content: space-between; padding: 10px 0; gap: 14px}
+.arrow {font-size: .8em}
+@media (max-width: 380px) {
+  a {font-size: .85rem; gap: 4px}
+}

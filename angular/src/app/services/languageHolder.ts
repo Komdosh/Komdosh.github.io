@@ -8,5 +8,6 @@ export class LanguageBroadcaster {
 
   changeLanguage(language?: keyof Translation) {
     this.language.update(current => language ?? (current === LANGUAGE.en ? LANGUAGE.ru : LANGUAGE.en));
+    document.documentElement.lang = this.language();
   }
 }

@@ -11,7 +11,7 @@ Run `npm start` for local development at <http://localhost:4200/>. Use `npm run 
 
 ## Test and publish
 
-`npm test` runs the production build and the Playwright tests. The tests load the generated files locally and block third-party requests, including analytics. They cover the GitHub Pages layout, English and Russian content, project navigation, the carousel and mobile navigation. `npm run e2e` runs the same suite.
+`npm test` runs the production build and the Playwright tests. The tests load the generated files locally and block third-party requests, including analytics. They cover the GitHub Pages layout, English and Russian content, project links, career highlights, research results and mobile navigation. `npm run e2e` runs the same suite.
 
 GitHub Pages serves the repository root on `master`. Both `npm run build` and `npm test` regenerate `../index.html` and `../dist/`. Commit these outputs together with the source changes. The HTML uses `/dist/` as the base for scripts, styles and assets.
 

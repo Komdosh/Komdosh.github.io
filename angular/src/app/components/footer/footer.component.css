@@ -1,0 +1,4 @@
+footer {display: flex; justify-content: space-between; align-items: center; gap: 36px; flex-wrap: wrap}
+.email {font-size: clamp(1.09rem,2vw,1.4rem); color: var(--blue); margin: 22px 0 6px; letter-spacing: -.03em}
+.email:hover {text-decoration: underline}
+.phone {display: block; width: fit-content; font-variant-numeric: tabular-nums}

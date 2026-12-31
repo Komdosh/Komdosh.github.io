@@ -1,0 +1,15 @@
+<section class="wrap section" aria-labelledby="projects-title">
+  <div class="heading">
+    <h2 id="projects-title">{{language === 'en' ? 'Selected projects' : 'Мои проекты'}}</h2>
+    <a class="link" href="https://github.com/Komdosh?tab=repositories">
+      {{language === 'en' ? 'All projects' : 'Все проекты'}}<span class="arrow"></span>
+    </a>
+  </div>
+  <div class="projects">
+    <a *ngFor="let project of projects; trackBy: trackByFn" [href]="project.link">
+      <div class="art"><img [src]="project.image" alt="" width="400" height="188"></div>
+      <h3>{{project.name}}<span class="arrow"></span></h3>
+      <p>{{project.description[language]}}</p>
+    </a>
+  </div>
+</section>

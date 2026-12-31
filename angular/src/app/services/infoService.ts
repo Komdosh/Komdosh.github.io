@@ -11,27 +11,27 @@ export class InfoService {
   linksToConnect: Array<LinksToConnect> = [
     {
       link: 'https://vk.com/komdosh',
-      iconClass: 'icon-vk'
+      name: 'VK'
     },
     {
       link: 'https://www.facebook.com/komdosh',
-      iconClass: 'icon-facebook'
+      name: 'Facebook'
     },
     {
       link: 'https://www.linkedin.com/in/andreytabakov/',
-      iconClass: 'icon-linkedin'
+      name: 'LinkedIn'
     },
     {
       link: 'https://github.com/Komdosh',
-      iconClass: 'icon-github'
+      name: 'GitHub'
     },
     {
       link: 'https://ru.stackoverflow.com/users/184435/komdosh',
-      iconClass: 'fa fa-stack-overflow'
+      name: 'Stack Overflow'
     },
     {
       link: 'https://t.me/Komdosh',
-      iconClass: 'fa fa-telegram'
+      name: 'Telegram'
     },
   ];
 

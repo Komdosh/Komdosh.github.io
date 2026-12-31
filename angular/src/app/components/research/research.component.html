@@ -1,13 +1,18 @@
-<div data-section="research" class="container">
-  <div class="section-heading text-center">
-    <h2>{{title[language]}}</h2>
+<section class="wrap section" aria-labelledby="paper-title">
+  <div>
+    <h2 id="paper-title">{{title[language]}}</h2>
+    <p>{{background[language]}}</p>
+    <p>{{result[language]}}</p>
+    <div class="papers">
+      <a class="link" href="https://github.com/Komdosh/Publications/blob/master/2020/%5BEN%5DOptimizationOfData.pdf">
+        {{language === 'en' ? 'Read the paper' : 'Читать статью'}}<span class="arrow"></span></a>
+      <a class="link" href="https://github.com/Komdosh/Publications">
+        {{language === 'en' ? 'All publications' : 'Все публикации'}}<span class="arrow"></span></a>
+    </div>
   </div>
-  <p>{{background[language]}}</p>
-  <p>{{result[language]}}</p>
-  <p class="papers">
-    <a href="https://github.com/Komdosh/Publications/blob/master/2020/%5BEN%5DOptimizationOfData.pdf">
-      {{language === 'en' ? 'Read the paper' : 'Читать статью'}}</a>
-    <a href="https://github.com/Komdosh/Publications">
-      {{language === 'en' ? 'All publications' : 'Все публикации'}}</a>
-  </p>
-</div>
+  <figure>
+    <div><strong>+60%</strong>{{language === 'en' ? 'Removals per second' : 'Извлечений в секунду'}}</div>
+    <div><strong>+20%</strong>{{language === 'en' ? 'Insertions per second' : 'Вставок в секунду'}}</div>
+    <figcaption>{{language === 'en' ? 'Our 2020 benchmark against the original MultiQueues algorithm.' : 'В сравнении с исходным алгоритмом MultiQueues в наших тестах 2020 года.'}}</figcaption>
+  </figure>
+</section>

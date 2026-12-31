@@ -1,26 +1,22 @@
-<header role="banner" id="fh5co-header" class="navbar-fixed-top fh5co-animated slideInDown">
-  <div class="container">
-    <nav class="navbar navbar-default">
-      <div class="navbar-header">
-        <!-- Mobile Toggle Menu Button -->
-        <a class="js-fh5co-nav-toggle fh5co-nav-toggle collapsed" data-target="#navbar"
-           data-toggle="collapse" href="#"
-           aria-expanded="false" aria-controls="navbar" [attr.aria-label]="language === 'en' ? 'Menu' : 'Меню'"><i></i></a>
-        <a class="navbar-brand" href="/">{{nickname}}</a>
-      </div>
-      <div class="navbar-collapse collapse" id="navbar">
-        <ul class="nav navbar-nav navbar-right">
-          <li *ngFor="let item of menu"><a href="#"
-                                           [attr.data-nav-section]="item.navSection"><span>{{item.name[language]}}</span></a>
-          </li>
-          <li>
-            <button type="button" style="padding: 23px 6px; background: none; border: none" (click)="changeLanguage()"
-                    [attr.aria-label]="language === 'en' ? 'Русский' : 'English'">
-              <i [class]="'flag-icon '+flagIconsClasses[language]"></i>
-            </button>
-          </li>
-        </ul>
-      </div>
+<header (keydown.escape)="open && toggle.focus(); closeMenu()">
+  <div class="wrap">
+    <a class="brand" [href]="page + '#about'" (click)="closeMenu()">
+      <img src="assets/images/mark.svg" alt="" width="32" height="32">{{info.nickname}}
+    </a>
+    <button #toggle class="toggle" [attr.aria-expanded]="open" aria-controls="nav"
+            [attr.aria-label]="language === 'en' ? 'Menu' : 'Меню'" (click)="open = !open">
+      <span></span><span></span>
+    </button>
+    <nav id="nav" [class.open]="open">
+      <a *ngFor="let item of menu" [href]="page + '#' + item.id" (click)="closeMenu()">{{item[language]}}</a>
     </nav>
+    <div class="languages">
+      <button aria-label="EN · English" lang="en" [attr.aria-pressed]="language === 'en'" (click)="broadcaster.changeLanguage('en')">EN</button>
+      <span aria-hidden="true">/</span>
+      <button aria-label="RU · Русский" lang="ru" [attr.aria-pressed]="language === 'ru'" (click)="broadcaster.changeLanguage('ru')">RU</button>
+    </div>
+    <a class="link button" [href]="page + '#contact'" (click)="closeMenu()">
+      {{language === 'en' ? 'Contact' : 'Контакты'}}<span class="arrow"></span>
+    </a>
   </div>
 </header>

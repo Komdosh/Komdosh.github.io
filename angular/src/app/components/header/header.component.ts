@@ -2,7 +2,6 @@ import {Component} from '@angular/core';
 import {LanguageBroadcaster} from '../../services/languageHolder';
 import {InfoService} from '../../services/infoService';
 import {LanguageWrapper} from '../../languageWrapper';
-import {Translation} from '../../model/Translation';
 
 @Component({
   standalone: false,
@@ -11,35 +10,19 @@ import {Translation} from '../../model/Translation';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent extends LanguageWrapper {
-  menu: Array<{name: {ru: string, en: string}, navSection: string}> = [
-    {
-      name: {en: 'About me', ru: 'Обо мне'},
-      navSection: 'about',
-    },
-    {
-      name: {en: 'Experience', ru: 'Опыт'},
-      navSection: 'experience',
-    },
-    {
-      name: {en: 'Projects', ru: 'Проекты'},
-      navSection: 'projects',
-    },
-    {
-      name: {en: 'Research', ru: 'Исследования'},
-      navSection: 'research',
-    }
+  readonly menu = [
+    {id: 'projects', en: 'Projects', ru: 'Проекты'},
+    {id: 'experience', en: 'Experience', ru: 'Опыт'},
+    {id: 'research', en: 'Research', ru: 'Исследования'}
   ];
-  nickname: string;
+  readonly page = location.pathname + location.search;
+  open = false;
 
-  flagIconsClasses: Translation = {en: 'flag-icon-ru', ru: 'flag-icon-gb'};
-
-  constructor(infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
-    super(languageBroadcaster);
-    this.nickname = infoService.getNickname();
+  closeMenu(): void {
+    this.open = false;
   }
 
-  changeLanguage() {
-    this.languageBroadcaster.changeLanguage();
+  constructor(public info: InfoService, public broadcaster: LanguageBroadcaster) {
+    super(broadcaster);
   }
-
 }
