@@ -9,8 +9,8 @@
 
   const isiPhone = function () {
     return (
-        (navigator.platform.indexOf("iPhone") != -1) ||
-        (navigator.platform.indexOf("iPod") != -1)
+      (navigator.platform.indexOf("iPhone") != -1) ||
+      (navigator.platform.indexOf("iPod") != -1)
     );
   };
 
@@ -37,20 +37,20 @@
       }, 900);
     });
     owl.owlCarousel({
-        items: 1,
-        loop: true,
-        margin: 0,
-        responsiveClass: false,
-        nav: true,
-        dots: true,
-        height: 800,
-        autoHeight: true,
-        smartSpeed: 500,
-        autoplay: true,
-        autoplayTimeout: 10000,
-        autoplayHoverPause: true,
-        navText: [
-            "<i class='icon-arrow-left2 owl-direction'></i>",
+      items: 1,
+      loop: true,
+      margin: 0,
+      responsiveClass: false,
+      nav: true,
+      dots: true,
+      height: 800,
+      autoHeight: true,
+      smartSpeed: 500,
+      autoplay: true,
+      autoplayTimeout: 10000,
+      autoplayHoverPause: true,
+      navText: [
+        "<i class='icon-arrow-left2 owl-direction'></i>",
         "<i class='icon-arrow-right2 owl-direction'></i>"
       ]
     });
@@ -95,16 +95,19 @@
   // Page Nav
   const clickMenu = function () {
 
-    $('a:not([class="external"])').click(function (event) {
-        var section = $(this).data('nav-section'),
-            navbar = $('#navbar');
+    $('a[data-nav-section]').click(function (event) {
+      var section = $(this).data('nav-section'),
+        navbar = $('#navbar');
       $('html, body').animate({
         scrollTop: $('[data-section="' + section + '"]').offset().top
       }, 500);
 
-      if (navbar.is(':visible')) {
-        navbar.removeClass('in');
-        navbar.attr('aria-expanded', 'false');
+      if (navbar.attr('aria-expanded') === 'true') {
+        if (navbar.hasClass('collapsing')) {
+          navbar.one('shown.bs.collapse', function () { navbar.collapse('hide'); });
+        } else {
+          navbar.collapse('hide');
+        }
         $('.js-fh5co-nav-toggle').removeClass('active');
       }
 

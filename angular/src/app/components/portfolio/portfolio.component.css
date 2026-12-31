@@ -1,0 +1,16 @@
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.gallery a {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.gallery img {
+  width: 100%;
+  height: 510px;
+  object-fit: contain;
+}

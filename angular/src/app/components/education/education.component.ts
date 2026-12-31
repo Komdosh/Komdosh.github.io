@@ -1,7 +1,6 @@
 import {Component} from '@angular/core';
 import {LanguageWrapper} from '../../languageWrapper';
 import {LanguageBroadcaster} from '../../services/languageHolder';
-import {InfoService} from '../../services/infoService';
 import {Translation} from '../../model/Translation';
 
 interface Education {
@@ -11,6 +10,7 @@ interface Education {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-education',
   templateUrl: './education.component.html',
   styleUrls: ['./education.component.scss']
@@ -62,7 +62,7 @@ export class EducationComponent extends LanguageWrapper {
     }
   ];
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
   }
 }

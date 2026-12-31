@@ -95,16 +95,19 @@
   // Page Nav
   const clickMenu = function () {
 
-    $('a:not([class="external"])').click(function (event) {
+    $('a[data-nav-section]').click(function (event) {
       var section = $(this).data('nav-section'),
         navbar = $('#navbar');
       $('html, body').animate({
         scrollTop: $('[data-section="' + section + '"]').offset().top
       }, 500);
 
-      if (navbar.is(':visible')) {
-        navbar.removeClass('in');
-        navbar.attr('aria-expanded', 'false');
+      if (navbar.attr('aria-expanded') === 'true') {
+        if (navbar.hasClass('collapsing')) {
+          navbar.one('shown.bs.collapse', function () { navbar.collapse('hide'); });
+        } else {
+          navbar.collapse('hide');
+        }
         $('.js-fh5co-nav-toggle').removeClass('active');
       }
 

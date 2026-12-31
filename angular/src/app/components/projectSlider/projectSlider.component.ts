@@ -1,11 +1,10 @@
 import {Component} from '@angular/core';
 import {LanguageWrapper} from '../../languageWrapper';
 import {LanguageBroadcaster} from '../../services/languageHolder';
-import {InfoService} from '../../services/infoService';
 import {Translation} from '../../model/Translation';
 
 
-class ProjectItem {
+interface ProjectItem {
   style: any;
   name: Translation;
   description: Translation;
@@ -16,6 +15,7 @@ class ProjectItem {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-project-slider',
   templateUrl: './projectSlider.component.html',
   styleUrls: ['./projectSlider.component.css']
@@ -55,7 +55,7 @@ export class ProjectSliderComponent extends LanguageWrapper {
     }
   ];
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
   }
 

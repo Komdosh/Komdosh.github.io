@@ -5,6 +5,7 @@ import {LanguageWrapper} from '../../languageWrapper';
 import {Translation} from '../../model/Translation';
 
 @Component({
+  standalone: false,
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
@@ -36,15 +37,13 @@ export class HeaderComponent extends LanguageWrapper {
 
   flagIconsClasses: Translation = {en: 'flag-icon-ru', ru: 'flag-icon-gb'};
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
+    this.nickname = infoService.getNickname();
   }
 
   changeLanguage() {
     this.languageBroadcaster.changeLanguage();
   }
 
-  initInfo() {
-    this.nickname = this.infoService.getNickname();
-  }
 }

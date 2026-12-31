@@ -5,16 +5,20 @@
         <!-- Mobile Toggle Menu Button -->
         <a class="js-fh5co-nav-toggle fh5co-nav-toggle collapsed" data-target="#navbar"
            data-toggle="collapse" href="#"
-           aria-expanded="false" aria-controls="navbar"><i></i></a>
-        <a class="navbar-brand" href="/">Komdosh</a>
+           aria-expanded="false" aria-controls="navbar" [attr.aria-label]="language === 'en' ? 'Menu' : 'Меню'"><i></i></a>
+        <a class="navbar-brand" href="/">{{nickname}}</a>
       </div>
       <div class="navbar-collapse collapse" id="navbar">
         <ul class="nav navbar-nav navbar-right">
           <li *ngFor="let item of menu"><a href="#"
                                            [attr.data-nav-section]="item.navSection"><span>{{item.name[language]}}</span></a>
           </li>
-          <li style="cursor: pointer; padding: 23px 0" (click)="changeLanguage()"><i
-            [class]="'flag-icon '+flagIconsClasses[language]"></i></li>
+          <li>
+            <button type="button" style="padding: 23px 6px; background: none; border: none" (click)="changeLanguage()"
+                    [attr.aria-label]="language === 'en' ? 'Русский' : 'English'">
+              <i [class]="'flag-icon '+flagIconsClasses[language]"></i>
+            </button>
+          </li>
         </ul>
       </div>
     </nav>
