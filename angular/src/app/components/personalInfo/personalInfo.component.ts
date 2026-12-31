@@ -21,10 +21,6 @@ export class PersonalInfoComponent extends LanguageWrapper {
       ru: 'В 2016 году я пришёл в Siemens на стажировку по Java. Сейчас руковожу разработкой в Lookstream. Сам тоже пишу код, в основном на Kotlin.'
     },
     {
-      en: "Say we change the format of an event in one service. Which other services read it? What breaks if we deploy them in the wrong order? I built tools to trace those dependencies so I could stop looking through dozens of repositories by hand.",
-      ru: 'Допустим, мы поменяли формат события в одном сервисе. Кто его читает? Что сломается, если выкатить сервисы не в том порядке? Чтобы каждый раз не искать ответы вручную в десятках репозиториев, я написал инструменты, которые находят эти зависимости.'
-    },
-    {
       en: "Before Lookstream I was CTO at Tabula.io. We built a visual editor for data pipelines. You could put a pipeline together without writing SQL, then run it locally or in the cloud.",
       ru: 'До Lookstream я был CTO в Tabula.io. Мы делали визуальный редактор для обработки данных. Можно было собрать пайплайн без единой строчки SQL и запустить его локально или в облаке.'
     },
