@@ -17,16 +17,12 @@ export class PersonalInfoComponent extends LanguageWrapper {
 
   about: Translation[] = [
     {
-      en: "I started out as a Java intern at Siemens in 2016. Now I lead engineering at Lookstream. I still write code, mostly in Kotlin.",
-      ru: 'В 2016 году я пришёл в Siemens на стажировку по Java. Сейчас руковожу разработкой в Lookstream. Сам тоже пишу код, в основном на Kotlin.'
+      en: 'My team and I launched Lookstream, a social network with shopping built in. Before that I was CTO at Tabula.io. We built a visual editor that let people combine data from different sources without writing SQL.',
+      ru: 'Мы с командой запустили Lookstream. Это соцсеть, в которой можно покупать товары прямо в приложении. До этого я был CTO в Tabula.io. Там мы сделали визуальный редактор, в котором можно было объединять данные из разных источников без единой строчки SQL.'
     },
     {
-      en: "Before Lookstream I was CTO at Tabula.io. We built a visual editor for data pipelines. You could put a pipeline together without writing SQL, then run it locally or in the cloud.",
-      ru: 'До Lookstream я был CTO в Tabula.io. Мы делали визуальный редактор для обработки данных. Можно было собрать пайплайн без единой строчки SQL и запустить его локально или в облаке.'
-    },
-    {
-      en: "I have a master's degree in computer science from LETI in St. Petersburg. I studied how to speed up priority queues when several threads access the same queue at once.",
-      ru: 'Окончил магистратуру СПбГЭТУ «ЛЭТИ» по направлению «Информатика и вычислительная техника». Исследовал, как ускорить работу очереди с приоритетами, когда к ней одновременно обращаются несколько потоков.'
+      en: 'At work I mostly write Kotlin. In my spare time I wrote Komnet in Rust so Codex and Claude Code could talk to each other over Git.',
+      ru: 'На работе я пишу в основном на Kotlin. В свободное время написал на Rust утилиту Komnet, чтобы Codex и Claude Code могли переписываться через Git.'
     }
   ];
 

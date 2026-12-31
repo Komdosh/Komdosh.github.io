@@ -8,8 +8,7 @@ import {InfoService} from './services/infoService';
 import {LanguageBroadcaster} from './services/languageHolder';
 import {PersonalInfoComponent} from './components/personalInfo/personalInfo.component';
 import {EducationComponent} from './components/education/education.component';
-import {ProgrammingComponent} from './components/programming/programming.component';
-import {SkillsComponent} from './components/skills/skills.component';
+import {ResearchComponent} from './components/research/research.component';
 import {ExperienceComponent} from './components/experience/experience.component';
 import {SocialComponent} from './components/social/social.component';
 import {CommonModule} from '@angular/common';
@@ -25,9 +24,8 @@ import {FormsModule} from '@angular/forms';
     HeaderComponent,
     PersonalInfoComponent,
     ProjectSliderComponent,
-    ProgrammingComponent,
     SocialComponent,
-    SkillsComponent,
+    ResearchComponent,
     PortfolioComponent
   ],
   imports: [

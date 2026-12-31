@@ -25,12 +25,8 @@ export class HeaderComponent extends LanguageWrapper {
       navSection: 'projects',
     },
     {
-      name: {en: 'Programming', ru: 'Программирование'},
-      navSection: 'programming',
-    },
-    {
-      name: {en: 'Skills', ru: 'Навыки'},
-      navSection: 'skills',
+      name: {en: 'Research', ru: 'Исследования'},
+      navSection: 'research',
     }
   ];
   nickname: string;

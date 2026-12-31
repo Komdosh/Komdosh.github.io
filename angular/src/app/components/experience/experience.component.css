@@ -1,3 +1,24 @@
-.col-md-6:nth-child(odd) {
-  clear: left;
+@media (min-width: 992px) {
+  .highlights {
+    display: flex;
+  }
+
+  .fh5co-press-item {
+    height: calc(100% - 30px);
+  }
+}
+
+details {
+  padding-bottom: 2em;
+}
+
+summary {
+  cursor: pointer;
+  color: #096b62;
+  display: list-item;
+}
+
+details p {
+  max-width: 75ch;
+  margin-top: 1em;
 }

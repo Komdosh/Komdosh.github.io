@@ -20,12 +20,13 @@ test.afterEach(async ({ page }) => {
 
 test('the Pages entry point loads all sections and local images', async ({ page }) => {
   await expect(page.locator('.person .position')).toHaveText('Head of Engineering at Lookstream');
-  await expect(page.locator('app-experience h3')).toHaveText([
-    'Lookstream', 'Tabula.io', 'Aluna Health', 'Biarum', 'PrismHR', 'Siemens'
-  ]);
+  await expect(page.locator('app-experience h3')).toHaveText(['Lookstream', 'Tabula.io', 'Aluna Health']);
+  await expect(page.locator('app-personal-info')).toContainText('CTO at Tabula.io');
+  await expect(page.locator('app-research')).toContainText('60% more removals');
+  await expect(page.locator('app-research a').first()).toHaveAttribute('href', /OptimizationOfData\.pdf$/);
   await expect(page.locator('base')).toHaveAttribute('href', '/dist/');
   const links = page.locator('a[data-nav-section]');
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveText(['About me', 'Experience', 'Projects', 'Research']);
   for (const section of await links.evaluateAll(items => items.map(item => item.dataset.navSection))) {
     await expect(page.locator(`[data-section="${section}"]`)).toHaveCount(1);
   }
@@ -41,20 +42,24 @@ test('language changes reach the profile, experience and projects', async ({ pag
   await expect(page.locator('app-experience h2')).toHaveText('Опыт');
   await expect(page.locator('.person .position')).toHaveText('Руководитель разработки в Lookstream');
   await expect(page.locator('app-experience')).toContainText('С июля 2021 по декабрь 2025');
-  await expect(page.locator('.owl-item.active h2')).toContainText('сообщения');
-  await expect(page.locator('app-programming')).toContainText('На Rust');
-  await expect(page.locator('app-skills')).toContainText('Инфраструктура');
+  await expect(page.locator('.owl-item.active h2')).toContainText('приватный репозиторий');
+  await expect(page.locator('app-research')).toContainText('60%');
+  await expect(page.locator('app-research h2')).toHaveText('Исследования');
+  await expect(page.locator('app-experience')).toContainText('врачи');
   await page.getByRole('button', { name: 'English' }).press('Enter');
   await expect(page.locator('app-personal-info .name')).toHaveText('Andrey Tabakov');
 });
 
 test('work history stays in order and the Russian profile fits narrow screens', async ({ page }) => {
-  const cards = page.locator('.fh5co-press-item');
+  const cards = page.locator('.highlights > .col-md-4');
   const tops = await cards.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
-  for (let i = 0; i < tops.length; i += 2) expect(tops[i]).toBe(tops[i + 1]);
+  expect(tops).toHaveLength(3);
+  expect(new Set(tops).size).toBe(1);
   await page.getByRole('button', { name: 'Русский' }).click();
   await page.setViewportSize({ width: 320, height: 720 });
-  await expect(page.locator('app-programming h2')).toHaveText('На чём я пишу');
+  await page.locator('app-experience summary').click();
+  await expect(page.locator('app-experience details p')).toBeVisible();
+  await expect(page.locator('app-experience details')).toContainText('Siemens');
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
@@ -64,18 +69,19 @@ test('project navigation and carousel work', async ({ page }) => {
   const slide = page.locator('.owl-item.active');
   for (const [name, repo] of [
     ['Komnet', 'komnet'], ['Agent Tools', 'agent-tools'],
-    ['music-chore', 'music-chore'], ['Publications', 'Publications']
+    ['music-chore', 'music-chore']
   ]) {
     if (name !== 'Komnet') await page.locator('.owl-next').click();
     await expect(slide.locator('h1')).toHaveText(name);
+    if (name === 'Agent Tools') await expect(slide).toContainText('43,674');
     await expect(slide.locator('a')).toHaveAttribute('href', 'https://github.com/Komdosh/' + repo);
   }
 });
 
-test('mobile navigation opens and scrolls to skills', async ({ page }) => {
+test('mobile navigation opens and scrolls to research', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.js-fh5co-nav-toggle').click();
-  await page.locator('[data-nav-section="skills"]').click();
-  await expect(page.locator('[data-section="skills"]')).toBeInViewport();
+  await page.locator('[data-nav-section="research"]').click();
+  await expect(page.locator('[data-section="research"]')).toBeInViewport();
   await expect(page.locator('#navbar')).toBeHidden();
 });

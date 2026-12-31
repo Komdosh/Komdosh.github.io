@@ -1,0 +1,21 @@
+.container {
+  padding-block: 3em;
+  color: #4d5555;
+}
+
+p {
+  max-width: 75ch;
+  margin-inline: auto;
+  clear: both;
+}
+
+.papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 2em;
+}
+
+.papers a {
+  color: #096b62;
+  text-decoration: underline;
+}

@@ -1,22 +1,24 @@
-<div data-section="experience" id="fh5co-press" style="padding: 1em 0 0 0">
+<div data-section="experience" id="fh5co-press" style="padding: 5em 0 0">
   <div class="container">
     <div class="row">
       <div class="col-md-12 section-heading text-center">
         <h2 class="single-animate animate-press-1" style="margin-bottom: 1em;">{{sectionName[language]}}</h2>
       </div>
     </div>
-    <div class="row">
-      <div class="col-md-6" *ngFor="let company of companies; trackBy: trackByFn">
+    <div class="row highlights">
+      <div class="col-md-4" *ngFor="let company of companies; trackBy: trackByFn">
         <div class="fh5co-press-item to-animate">
           <div class="fh5co-press-text">
             <h3 class="h2 fh5co-press-title">{{company.name}}<span class="fh5co-border"></span></h3>
             <p>{{company.role[language]}}<br/>{{company.period[language]}}</p>
             <p>{{company.description[language]}}</p>
-            <a *ngIf="company.website" [href]="company.website" class="btn btn-primary btn-sm" style="color:white">
-              {{language === 'en' ? 'Website' : 'Сайт'}}</a>
           </div>
         </div>
       </div>
     </div>
+    <details>
+      <summary>{{language === 'en' ? 'Earlier work' : 'Предыдущие проекты'}}</summary>
+      <p>{{earlier[language]}}</p>
+    </details>
   </div>
 </div>
