@@ -4,6 +4,7 @@ import {LanguageBroadcaster} from '../../services/languageHolder';
 import {LanguageWrapper} from '../../languageWrapper';
 
 @Component({
+  standalone: false,
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.css']
@@ -12,14 +13,10 @@ export class FooterComponent extends LanguageWrapper {
   email: string;
   phone: string;
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(infoService: InfoService, languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
-    this.initInfo();
-  }
-
-  private initInfo() {
-    this.email = this.infoService.getEmail();
-    this.phone = this.infoService.getPhone();
+    this.email = infoService.getEmail();
+    this.phone = infoService.getPhone();
   }
 }
 

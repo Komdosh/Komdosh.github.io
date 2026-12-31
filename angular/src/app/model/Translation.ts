@@ -1,4 +1,4 @@
-export class Translation {
+export interface Translation {
   en: string;
   ru: string;
 }

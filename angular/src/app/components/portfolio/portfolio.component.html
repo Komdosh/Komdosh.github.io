@@ -7,7 +7,13 @@
     </div>
     <div class="row">
       <div class="col-md-12" style="height: 538px;">
-        <ngx-image-viewer  [src]="images" ></ngx-image-viewer>
+        <div class="gallery">
+          @for (image of images; track image; let i = $index) {
+            <a [href]="image" target="_blank" rel="noopener">
+              <img [src]="image" [alt]="sectionName[language] + ' ' + (i + 1)">
+            </a>
+          }
+        </div>
       </div>
       <div class="clearfix visible-sm-block visible-xs-block"></div>
     </div>

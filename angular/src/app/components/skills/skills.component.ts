@@ -1,7 +1,6 @@
 import {Component} from '@angular/core';
 import {LanguageWrapper} from '../../languageWrapper';
 import {LanguageBroadcaster} from '../../services/languageHolder';
-import {InfoService} from '../../services/infoService';
 import {Translation} from '../../model/Translation';
 
 interface Skill {
@@ -14,6 +13,7 @@ interface Skill {
 }
 
 @Component({
+  standalone: false,
   selector: 'app-skills',
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.css']
@@ -148,7 +148,7 @@ export class SkillsComponent extends LanguageWrapper {
     }
   ];
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
   }
 

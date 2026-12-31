@@ -15,7 +15,6 @@ import {SocialComponent} from './components/social/social.component';
 import {CommonModule} from '@angular/common';
 import {PortfolioComponent} from './components/portfolio/portfolio.component';
 import {FormsModule} from '@angular/forms';
-import {ImageViewerModule} from 'ngx-image-viewer';
 
 @NgModule({
   declarations: [
@@ -34,8 +33,7 @@ import {ImageViewerModule} from 'ngx-image-viewer';
   imports: [
     BrowserModule,
     CommonModule,
-    FormsModule,
-    ImageViewerModule.forRoot()
+    FormsModule
   ],
   providers: [
     InfoService,

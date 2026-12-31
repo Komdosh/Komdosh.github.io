@@ -1,4 +1,4 @@
 export class LANGUAGE {
-  public static ru = 'ru';
-  public static en = 'en';
+  public static readonly ru = 'ru';
+  public static readonly en = 'en';
 }

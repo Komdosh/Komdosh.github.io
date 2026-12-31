@@ -1,27 +1,18 @@
-# Angular
+# Komdosh website
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.6.8.
+Use Node.js 26 and npm from this directory. Install the locked dependencies and the headless Chromium browser once.
 
-## Development server
+```sh
+npm ci
+npx playwright install chromium --only-shell
+```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Run `npm start` for local development at <http://localhost:4200/>. Use `npm run lint` to check the application and test code.
 
-## Code scaffolding
+## Test and publish
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+`npm test` runs the production build and the Playwright tests. The tests load the generated files locally and block third-party requests, including analytics. They cover the GitHub Pages layout, English and Russian content, project navigation, the carousel and mobile navigation. `npm run e2e` runs the same suite.
 
-## Build
+GitHub Pages serves the repository root on `master`. Both `npm run build` and `npm test` regenerate `../index.html` and `../dist/`. Commit these outputs together with the source changes. The HTML uses `/dist/` as the base for scripts, styles and assets.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+The Angular application builder replaces the legacy webpack toolchain. Keep the Babel override while Angular pins an older release than the one in PR #47.

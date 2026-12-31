@@ -5,6 +5,7 @@ import {InfoService} from '../../services/infoService';
 import {LinksToConnect} from '../../model/LinksToConnect';
 
 @Component({
+  standalone: false,
   selector: 'app-social',
   templateUrl: './social.component.html',
   styleUrls: ['./social.component.css']
@@ -12,13 +13,9 @@ import {LinksToConnect} from '../../model/LinksToConnect';
 export class SocialComponent extends LanguageWrapper {
   linksToConnect: Array<LinksToConnect>;
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(infoService: InfoService, languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
-    this.initInfo();
-  }
-
-  private initInfo() {
-    this.linksToConnect = this.infoService.getLinksToConnect();
+    this.linksToConnect = infoService.getLinksToConnect();
   }
 }
 

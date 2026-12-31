@@ -1,10 +1,10 @@
 import {Component} from '@angular/core';
 import {LanguageWrapper} from '../../languageWrapper';
 import {LanguageBroadcaster} from '../../services/languageHolder';
-import {InfoService} from '../../services/infoService';
 import {Translation} from '../../model/Translation';
 
 @Component({
+  standalone: false,
   selector: 'app-personal-info',
   templateUrl: './personalInfo.component.html',
   styleUrls: ['./personalInfo.component.css']
@@ -50,7 +50,7 @@ export class PersonalInfoComponent extends LanguageWrapper {
       'По природе жаворонок, могу начать работать в 5-6 утра и до позднего вечера, в зависимости от загруженности и сроков.'
   };
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
   }
 }

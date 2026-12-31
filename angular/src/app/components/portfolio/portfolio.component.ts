@@ -1,11 +1,11 @@
 import {Component} from '@angular/core';
 import {LanguageWrapper} from '../../languageWrapper';
 import {LanguageBroadcaster} from '../../services/languageHolder';
-import {InfoService} from '../../services/infoService';
 import {Translation} from '../../model/Translation';
 import {environment} from '../../../environments/environment';
 
 @Component({
+  standalone: false,
   selector: 'app-portfolio',
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.css']
@@ -19,7 +19,7 @@ export class PortfolioComponent extends LanguageWrapper {
 
   images: string[] = [];
 
-  constructor(private infoService: InfoService, private languageBroadcaster: LanguageBroadcaster) {
+  constructor(languageBroadcaster: LanguageBroadcaster) {
     super(languageBroadcaster);
     this.createImagesList();
   }
